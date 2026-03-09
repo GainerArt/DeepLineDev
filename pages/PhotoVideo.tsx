@@ -1,0 +1,240 @@
+import { useSEO } from '@/hooks/useSEO';
+import { ArrowRight, CheckCircle } from 'lucide-react';
+
+/**
+ * Photo/Video Page
+ * Design: Modern Professional Red & White
+ * - Service details
+ * - Portfolio and examples
+ * - Pricing
+ * - SEO optimized
+ */
+export default function PhotoVideo() {
+  useSEO({
+    title: 'รับทำภาพและวิดีโอ - Digital Agency | บริการถ่ายภาพและสร้างวิดีโอสำหรับโฆษณา',
+    description: 'บริการถ่ายภาพและสร้างวิดีโอสำหรับโฆษณา ที่มีคุณภาพสูง เหมาะสำหรับการตลาดออนไลน์',
+    keywords: 'ถ่ายภาพ, วิดีโอ, สร้างวิดีโอ, ภาพสำหรับโฆษณา, production',
+    canonical: 'https://digital-agency.manus.space/photo-video',
+  });
+
+  const services = [
+    'ถ่ายภาพสินค้า',
+    'ถ่ายภาพนางแบบ',
+    'สร้างวิดีโอโฆษณา',
+    'ตัดต่อวิดีโอ',
+    'ออกแบบกราฟิก',
+    'ทำ Animation',
+  ];
+
+  return (
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <section className="py-20 md:py-32 bg-gradient-to-br from-white via-gray-50 to-white">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            {/* Left: Content */}
+            <div>
+              <div className="red-accent-line"></div>
+              <h1 className="section-title mb-6">
+                รับทำภาพและวิดีโอ
+              </h1>
+              <p className="section-subtitle">
+                บริการถ่ายภาพและสร้างวิดีโอสำหรับโฆษณา ที่มีคุณภาพสูง เหมาะสำหรับการตลาดออนไลน์
+              </p>
+              <a
+                href="https://t.me/yourtelegramhandle"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary inline-flex items-center gap-2"
+              >
+                ติดต่อเรา
+                <ArrowRight size={18} />
+              </a>
+            </div>
+
+            {/* Right: Image Placeholder */}
+            <div className="relative">
+              <div className="aspect-square bg-gradient-to-br from-purple-100 to-purple-50 rounded-2xl shadow-lg flex items-center justify-center">
+                <div className="text-center">
+                  <div className="text-6xl mb-4">📸</div>
+                  <p className="text-gray-600 font-medium">
+                    Photo/Video Image
+                  </p>
+                  <p className="text-sm text-gray-500 mt-2">
+                    ขนาด: 600x600px
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section className="py-20 md:py-32 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <div className="red-accent-line mx-auto mb-4 flex justify-center"></div>
+            <h2 className="section-title">บริการของเรา</h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {services.map((service) => (
+              <div key={service} className="flex gap-4 p-6 bg-gray-50 rounded-lg hover:shadow-md transition-shadow">
+                <CheckCircle className="text-primary flex-shrink-0" size={24} />
+                <p className="text-foreground font-medium">{service}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Portfolio Section */}
+      <section className="py-20 md:py-32 bg-gray-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <div className="red-accent-line mx-auto mb-4 flex justify-center"></div>
+            <h2 className="section-title">ผลงานของเรา</h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[1, 2, 3, 4, 5, 6].map((item) => (
+              <div
+                key={item}
+                className="aspect-video bg-gradient-to-br from-gray-300 to-gray-200 rounded-lg shadow-md hover:shadow-lg transition-shadow flex items-center justify-center"
+              >
+                <div className="text-center">
+                  <div className="text-4xl mb-2">🎬</div>
+                  <p className="text-gray-600 font-medium">Portfolio Item {item}</p>
+                  <p className="text-sm text-gray-500">ขนาด: 800x450px</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Process Section */}
+      <section className="py-20 md:py-32 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <div className="red-accent-line mx-auto mb-4 flex justify-center"></div>
+            <h2 className="section-title">กระบวนการของเรา</h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            {[
+              { step: '1', title: 'ปรึกษาหารือ', desc: 'ทำความเข้าใจความต้องการของคุณ' },
+              { step: '2', title: 'วางแผน', desc: 'วางแผนการถ่ายภาพและวิดีโอ' },
+              { step: '3', title: 'ถ่ายทำ', desc: 'ถ่ายภาพและสร้างวิดีโอ' },
+              { step: '4', title: 'ส่งมอบ', desc: 'ตัดต่อและส่งมอบผลงาน' },
+            ].map((item) => (
+              <div key={item.step} className="text-center">
+                <div className="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">
+                  {item.step}
+                </div>
+                <h3 className="text-lg font-semibold text-foreground mb-2">{item.title}</h3>
+                <p className="text-muted-foreground">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing Section */}
+      <section className="py-20 md:py-32 bg-gray-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <div className="red-accent-line mx-auto mb-4 flex justify-center"></div>
+            <h2 className="section-title">แพ็คเกจของเรา</h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              {
+                name: 'Basic',
+                price: '3,000',
+                items: ['ถ่ายภาพ 50 ภาพ', 'ตัดต่อพื้นฐาน', 'ส่งมอบ 1 สัปดาห์'],
+              },
+              {
+                name: 'Professional',
+                price: '8,000',
+                items: ['ถ่ายภาพ 100 ภาพ', 'สร้างวิดีโอ 1 เรื่อง', 'ตัดต่อมืออาชีพ', 'ส่งมอบ 3 วัน'],
+                popular: true,
+              },
+              {
+                name: 'Premium',
+                price: '15,000',
+                items: ['ถ่ายภาพไม่จำกัด', 'สร้างวิดีโอ 3 เรื่อง', 'ออกแบบกราฟิก', 'ส่งมอบทันที'],
+              },
+            ].map((pkg) => (
+              <div
+                key={pkg.name}
+                className={`rounded-lg p-8 transition-all duration-300 ${
+                  pkg.popular
+                    ? 'bg-primary text-white shadow-xl scale-105'
+                    : 'bg-white border border-border hover:shadow-lg'
+                }`}
+              >
+                {pkg.popular && (
+                  <div className="bg-white text-primary px-4 py-2 rounded-full text-sm font-bold w-fit mb-4">
+                    ยอดนิยม
+                  </div>
+                )}
+                <h3 className={`text-2xl font-bold mb-2 ${pkg.popular ? 'text-white' : 'text-foreground'}`}>
+                  {pkg.name}
+                </h3>
+                <div className="mb-6">
+                  <span className={`text-4xl font-bold ${pkg.popular ? 'text-white' : 'text-primary'}`}>
+                    ฿{pkg.price}
+                  </span>
+                </div>
+                <ul className="space-y-3 mb-8">
+                  {pkg.items.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <CheckCircle size={20} className="flex-shrink-0 mt-1" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href="https://t.me/yourtelegramhandle"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`block text-center py-3 rounded-lg font-semibold transition-colors ${
+                    pkg.popular
+                      ? 'bg-white text-primary hover:bg-gray-100'
+                      : 'bg-primary text-white hover:bg-red-700'
+                  }`}
+                >
+                  เลือกแพ็คเกจนี้
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 md:py-32 bg-primary text-white">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-4xl font-bold mb-6">
+            พร้อมสร้างเนื้อหาที่น่าสนใจ?
+          </h2>
+          <p className="text-xl mb-8 text-red-100">
+            ติดต่อเราวันนี้เพื่อรับคำปรึกษาฟรี
+          </p>
+          <a
+            href="https://t.me/yourtelegramhandle"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 bg-white text-primary px-8 py-4 rounded-lg font-bold hover:bg-gray-100 transition-colors"
+          >
+            ติดต่อเรา
+            <ArrowRight size={20} />
+          </a>
+        </div>
+      </section>
+    </div>
+  );
+}
